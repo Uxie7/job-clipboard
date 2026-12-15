@@ -1,0 +1,93 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header>
+    <input id="search" type="search" placeholder="Filter (e.g. linkedin, title)">
+    <button id="toggleLog">Log</button>
+    <button id="toggleEdit">Edit</button>
+  </header>
+
+  <main id="view"></main>
+
+  <section id="editor" hidden>
+    <p class="hint">Edit your data as JSON. Order stays exactly as you type it.</p>
+    <textarea id="json" spellcheck="false"></textarea>
+    <p id="msg"></p>
+    <div class="row">
+      <button id="save">Save</button>
+      <button id="export" class="ghost">Export</button>
+      <button id="import" class="ghost">Import</button>
+      <input id="file" type="file" accept=".json,application/json" hidden>
+    </div>
+    <div class="row restore">
+      <select id="versions"></select>
+      <button id="restore" class="ghost">Restore</button>
+    </div>
+    <div class="cloudBox">
+      <p class="hint">Cloud backup (Google Sheets)</p>
+      <input id="cloudSheet" type="text" placeholder="Google Sheet link (where data is saved)" spellcheck="false">
+      <input id="cloudFolder" type="text" placeholder="Drive folder link for resumes (optional)" spellcheck="false">
+      <input id="cloudUrl" type="text" placeholder="Connector URL (Apps Script Web app, ends with /exec)" spellcheck="false">
+      <input id="cloudSecret" type="password" placeholder="Secret (same as in the script)">
+      <div class="row">
+        <button id="cloudSave">Save &amp; connect</button>
+        <button id="cloudRestore" class="ghost">Restore from cloud</button>
+      </div>
+      <p id="cloudMsg"></p>
+    </div>
+    <button id="reset" class="link">Reset to sample data…</button>
+  </section>
+
+  <section id="logger" hidden>
+    <form id="logForm" autocomplete="off">
+      <label for="lgCompany">Company</label>
+      <input id="lgCompany" type="text" required>
+
+      <label for="lgRole">Role</label>
+      <input id="lgRole" type="text" required>
+
+      <label for="lgLink">Link</label>
+      <div class="row tight">
+        <input id="lgLink" type="text" inputmode="url">
+        <button type="button" id="useTab" class="ghost">Current tab</button>
+      </div>
+      <p id="dupe" class="warn" hidden></p>
+
+      <label for="lgDate">Date applied</label>
+      <input id="lgDate" type="date" required>
+
+      <label>Resume used (optional)</label>
+      <div id="drop" tabindex="0" role="button">Click or drop a file here</div>
+      <div id="picked" class="row tight" hidden>
+        <span id="pickedName"></span>
+        <button type="button" id="clearFile" class="ghost">Remove</button>
+      </div>
+      <input id="lgFile" type="file" accept=".pdf,.doc,.docx" hidden>
+
+      <button type="submit" id="logBtn">Log application</button>
+    </form>
+    <p id="logStatus"></p>
+    <p id="cloudStatus"></p>
+
+    <div class="exportBox">
+      <p class="hint">Export (optional date range)</p>
+      <div class="row tight">
+        <input id="expFrom" type="date" aria-label="From date">
+        <input id="expTo" type="date" aria-label="To date">
+      </div>
+      <div class="row">
+        <button type="button" id="expCsv" class="ghost">Download CSV</button>
+        <button type="button" id="expZip" class="ghost">Download resumes (.zip)</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast">Copied</div>
+  <script src="utils.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
